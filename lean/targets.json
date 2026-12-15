@@ -9,5 +9,36 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-024432-2A39-FourfoldCenteredBinomialSumClosedForm",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "cf99c8d29de8f207c95d0d26175abb0fa8909adfd135d30247c9399d785d5204",
+      "source": {
+        "revision": "5993fabf6b488979a88c7890df67dbcf0651ea33",
+        "path": "README.md",
+        "sha256": "ddb2fca1501bf61cc5cf6e430f1fce011c19323bb7e502ecdbbd5d82ca74c32a",
+        "authors": [
+          "Richard P. Brent",
+          "Hideyuki Ohtsuka",
+          "Judy-anne H. Osborn",
+          "Helmut Prodinger"
+        ],
+        "locator": "Some Binomial Sums Involving Absolute Values, arXiv:1411.1477v1 (2014). Section 4, Conjecture 4.1, printed page 9. The binomial convention is in Notation on page 3.",
+        "prior_credit": "The 2016 Journal of Integer Sequences version reports the resolution in §1. Richard P. Brent, Christian Krattenthaler, and S. Ole Warnaar prove the conjecture for all positive integers in Discrete analogues of Macdonald–Mehta integrals, arXiv:1601.06536v1 (2016). See Proposition 1.1, equation (1.8), at rank four on pp. 3–4, and §5.3, Proposition 5.3, equation (5.6) and its proof on pp. 27–28. The two small positive cases follow from the vanishing on p. 4."
+      },
+      "reading": {
+        "en": {
+          "statement": "Prove that for every positive integer $n$, the following identity holds.\n\n$$\n\\begin{aligned}\n\\sum_{i,j,k,\\ell=-n}^{n}\n  &\\binom{2n}{n+i}\\binom{2n}{n+j}\\binom{2n}{n+k}\\binom{2n}{n+\\ell}\\\\\n  &{}\\cdot\\left|(i^2-j^2)(i^2-k^2)(i^2-\\ell^2)(j^2-k^2)(j^2-\\ell^2)(k^2-\\ell^2)\\right|\\\\\n  &=96\\,n^5(n-1)^3\\binom{2n-4}{n-1}\\binom{2n}{n}^{3}.\n\\end{aligned}\n$$",
+          "title": "Closed form for the fourfold centered binomial sum with squared-index Vandermonde weight",
+          "value": "A formal proof would certify the exact fourfold closed form on the full positive-integer range under the authors’ convention for binomial coefficients."
+        },
+        "zh": {
+          "statement": "证明下列恒等式对每个正整数 $n$ 成立。\n\n$$\n\\begin{aligned}\n\\sum_{i,j,k,\\ell=-n}^{n}\n  &\\binom{2n}{n+i}\\binom{2n}{n+j}\\binom{2n}{n+k}\\binom{2n}{n+\\ell}\\\\\n  &{}\\cdot\\left|(i^2-j^2)(i^2-k^2)(i^2-\\ell^2)(j^2-k^2)(j^2-\\ell^2)(k^2-\\ell^2)\\right|\\\\\n  &=96\\,n^5(n-1)^3\\binom{2n-4}{n-1}\\binom{2n}{n}^{3}.\n\\end{aligned}\n$$",
+          "title": "平方下标范德蒙德权重的四重中心二项式和闭式",
+          "value": "形式化证明可按原作者的二项式系数约定，验证这个四重和闭式在全部正整数上的成立性。"
+        }
+      }
+    }
+  }
 }
