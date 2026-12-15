@@ -1,0 +1,108 @@
+{
+  "clauses": [
+    {
+      "excerpt": "for every positive integer $n$",
+      "id": "positive-integer",
+      "lean_fragment": "∀ n : ℤ, 1 ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each of $i,j,k,\\ell$ ranges independently over the integers in $[-n,n]$, including both endpoints.",
+      "id": "independent-indices",
+      "lean_fragment": "∑ i ∈ Icc (-n) n, ∑ j ∈ Icc (-n) n, ∑ k ∈ Icc (-n) n, ∑ l ∈ Icc (-n) n,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For integers $a,b$, use $\\binom{a}{b}=0$ if $b<0$ or $b>a$, and the usual binomial coefficient otherwise.",
+      "id": "binomial-zero-convention",
+      "lean_fragment": "if 0 ≤ lower ∧ lower ≤ top then (Nat.choose top.toNat lower.toNat : ℤ) else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\binom{2n}{n+i}\\binom{2n}{n+j}\\binom{2n}{n+k}\\binom{2n}{n+\\ell}",
+      "id": "centered-factors",
+      "lean_fragment": "brentFourfoldBinomial (2 * n) (n + i) * brentFourfoldBinomial (2 * n) (n + j) *\n      brentFourfoldBinomial (2 * n) (n + k) * brentFourfoldBinomial (2 * n) (n + l) *",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\left|(i^2-j^2)(i^2-k^2)(i^2-\\ell^2)(j^2-k^2)(j^2-\\ell^2)(k^2-\\ell^2)\\right|",
+      "id": "squared-vandermonde",
+      "lean_fragment": "|(i ^ 2 - j ^ 2) * (i ^ 2 - k ^ 2) * (i ^ 2 - l ^ 2) *\n    (j ^ 2 - k ^ 2) * (j ^ 2 - l ^ 2) * (k ^ 2 - l ^ 2)|",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "&=96\\,n^5(n-1)^3\\binom{2n-4}{n-1}\\binom{2n}{n}^{3}.",
+      "id": "closed-form-equality",
+      "lean_fragment": "brentFourfoldSum n =\n      96 * n ^ 5 * (n - 1) ^ 3 * brentFourfoldBinomial (2 * n - 4) (n - 1) *\n        brentFourfoldBinomial (2 * n) n ^ 3",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-5993fabf6b488979a88c7890df67dbcf0651ea33",
+  "reading": {
+    "en": {
+      "contribution": "The Lean statement records the fourfold identity for every positive integer and uses the original zero convention for binomial coefficients. The published evaluation gives the product formula when the interval contains four distinct squares. For the two smaller positive integers, both sides vanish.",
+      "credit": "Richard P. Brent, Hideyuki Ohtsuka, Judy-anne H. Osborn, and Helmut Prodinger posed the conjecture in 2014. Richard P. Brent, Christian Krattenthaler, and S. Ole Warnaar proved it as the rank-four case of a summation valid in arbitrary positive rank.",
+      "motivation": "After evaluating a centered triple binomial sum, the authors asked for a closed form for the fourfold analogue, whose weight is the absolute product of the pairwise differences of the squared indices.",
+      "statement": "Prove that for every positive integer $n$, the following identity holds.\n\n$$\n\\begin{aligned}\n\\sum_{i,j,k,\\ell=-n}^{n}\n  &\\binom{2n}{n+i}\\binom{2n}{n+j}\\binom{2n}{n+k}\\binom{2n}{n+\\ell}\\\\\n  &{}\\cdot\\left|(i^2-j^2)(i^2-k^2)(i^2-\\ell^2)(j^2-k^2)(j^2-\\ell^2)(k^2-\\ell^2)\\right|\\\\\n  &=96\\,n^5(n-1)^3\\binom{2n-4}{n-1}\\binom{2n}{n}^{3}.\n\\end{aligned}\n$$",
+      "title": "Closed form for the fourfold centered binomial sum with squared-index Vandermonde weight"
+    },
+    "zh": {
+      "contribution": "Lean 命题沿用原作的二项式系数取零约定，陈述每个正整数下的四重和恒等式。区间中有至少四个不同平方时，书面证明给出乘积闭式。更小的两个正整数情形中，等式两端均为零。",
+      "credit": "Richard P. Brent、Hideyuki Ohtsuka、Judy-anne H. Osborn 和 Helmut Prodinger 在二零一四年提出猜想。Richard P. Brent、Christian Krattenthaler 和 S. Ole Warnaar 证明了任意正整数秩的求和公式，四维情形给出原猜想。",
+      "motivation": "原作者求出中心三重二项式和之后，进一步询问四重和的闭式。四重和以各下标平方的成对差乘积的绝对值为权重。",
+      "statement": "证明下列恒等式对每个正整数 $n$ 成立。\n\n$$\n\\begin{aligned}\n\\sum_{i,j,k,\\ell=-n}^{n}\n  &\\binom{2n}{n+i}\\binom{2n}{n+j}\\binom{2n}{n+k}\\binom{2n}{n+\\ell}\\\\\n  &{}\\cdot\\left|(i^2-j^2)(i^2-k^2)(i^2-\\ell^2)(j^2-k^2)(j^2-\\ell^2)(k^2-\\ell^2)\\right|\\\\\n  &=96\\,n^5(n-1)^3\\binom{2n-4}{n-1}\\binom{2n}{n}^{3}.\n\\end{aligned}\n$$",
+      "title": "平方下标范德蒙德权重的四重中心二项式和闭式"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-024432-2A39-FourfoldCenteredBinomialSumClosedForm",
+  "review_scope": {
+    "boundary_cases": "n=1、2 时分别只有两种、三种下标平方，六对平方差中必有零因子，右端的 C(−2,0) 与 C(0,1) 也分别为零。n=3 首次容纳四种平方。±n 都是合法端点，中心二项式在这两点均为 1。",
+    "correspondence": {
+      "conclusion": "整数四重和等于 96 乘 n 的五次幂、n−1 的三次幂、二项式系数 C(2n−4,n−1) 与中心二项式系数 C(2n,n) 的三次幂。",
+      "correspondence": "Target 第 24 行的整数全称量词和 1 ≤ n 精确覆盖题域。第 17 行以四个独立的 Icc 求和实现下标范围。第 7–20 行的定义给出带零延拓的系数、绝对值权重和完整左式。第 25–27 行的整数等式保留右端的系数、参数和幂次。",
+      "definitions": "原作第 3 页 Notation 定义正整数集，并规定下标为负或大于上标的二项式系数取零。权重是四个下标平方的六个成对差的乘积取绝对值。https://arxiv.org/pdf/1411.1477v1#page=3 https://arxiv.org/pdf/1411.1477v1#page=9",
+      "hypotheses": "n 为任意正整数。给定 n 后，四个求和下标各自取从 −n 到 n 的全部整数，包含端点和重复下标。原文无显式求和界限，区间外由中心二项式系数给出零项。",
+      "reviewer": "site-review-5krG0Os548kGnRqpHoTZeaC_9LqZHjjPVkm4SQLjiys",
+      "scope": "审查修订 1 的冻结原题、双语登记、Target 和书面解答归功。Journal of Integer Sequences 刊本在第 1 节报告结案。证明论文的命题 1.1、式 (1.8) 取 r=4，第 5.3 节命题 5.3、式 (5.6) 及其证明给出求值。Target 定义待证命题，Lean 对照基于静态源码。https://cs.uwaterloo.ca/journals/JIS/VOL19/Brent/brent9.tex https://arxiv.org/pdf/1601.06536v1#page=3 https://arxiv.org/pdf/1601.06536v1#page=27",
+      "source_statement": "arXiv:1411.1477v1 第 4 节猜想 4.1 位于印刷页及 PDF 第 9 页。四位原作者对每个正整数 n 询问四重中心二项式加权和的精确闭式。https://arxiv.org/pdf/1411.1477v1#page=9"
+    },
+    "dependencies": "Target 导入 Mathlib，使用整数运算、整数绝对值、Nat.choose、整数有限闭区间及有限求和。书面证明在整参数的情形通过符号与排列对称性及正交群特征标恒等式求值，再以半整数伽马函数公式化简。https://arxiv.org/pdf/1601.06536v1#page=27 https://arxiv.org/pdf/1601.06536v1#page=28",
+    "domains": "n 与四个下标采用整数，n ≥ 1。四个有限求和域均为闭整数区间 [−n,n]。二项式系数和权重的值以及等式两端均在整数中。",
+    "nonvacuity": "每个正整数 n 的求和域都含 0 与 ±n。n=3 时元组 (0,1,2,3) 的四个中心二项式均为正，平方两两不同，权重为 4320，因此左式为正。",
+    "preparer": "site-publication-5993fabf6b488979a88c7890df67dbcf0651ea33",
+    "reviewer": "site-review-5krG0Os548kGnRqpHoTZeaC_9LqZHjjPVkm4SQLjiys",
+    "source_sha256": "ddb2fca1501bf61cc5cf6e430f1fce011c19323bb7e502ecdbbd5d82ca74c32a",
+    "target_digest": "cf99c8d29de8f207c95d0d26175abb0fa8909adfd135d30247c9399d785d5204"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Richard P. Brent",
+      "Hideyuki Ohtsuka",
+      "Judy-anne H. Osborn",
+      "Helmut Prodinger"
+    ],
+    "locator": "Some Binomial Sums Involving Absolute Values, arXiv:1411.1477v1 (2014). Section 4, Conjecture 4.1, printed page 9. The binomial convention is in Notation on page 3.",
+    "path": "README.md",
+    "prior_credit": "The 2016 Journal of Integer Sequences version reports the resolution in §1. Richard P. Brent, Christian Krattenthaler, and S. Ole Warnaar prove the conjecture for all positive integers in Discrete analogues of Macdonald–Mehta integrals, arXiv:1601.06536v1 (2016). See Proposition 1.1, equation (1.8), at rank four on pp. 3–4, and §5.3, Proposition 5.3, equation (5.6) and its proof on pp. 27–28. The two small positive cases follow from the vanishing on p. 4.",
+    "revision": "5993fabf6b488979a88c7890df67dbcf0651ea33",
+    "sha256": "ddb2fca1501bf61cc5cf6e430f1fce011c19323bb7e502ecdbbd5d82ca74c32a"
+  },
+  "source_digest": "ddb2fca1501bf61cc5cf6e430f1fce011c19323bb7e502ecdbbd5d82ca74c32a",
+  "sources": {
+    "README.md": {
+      "sha256": "ddb2fca1501bf61cc5cf6e430f1fce011c19323bb7e502ecdbbd5d82ca74c32a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\nopen Finset\n\n/-- The binomial coefficient with the zero convention of arXiv:1411.1477v1. -/\ndef brentFourfoldBinomial (top lower : ℤ) : ℤ :=\n  if 0 ≤ lower ∧ lower ≤ top then (Nat.choose top.toNat lower.toNat : ℤ) else 0\n\n/-- The absolute value of the six pairwise differences of squared indices. -/\ndef brentFourfoldWeight (i j k l : ℤ) : ℤ :=\n  |(i ^ 2 - j ^ 2) * (i ^ 2 - k ^ 2) * (i ^ 2 - l ^ 2) *\n    (j ^ 2 - k ^ 2) * (j ^ 2 - l ^ 2) * (k ^ 2 - l ^ 2)|\n\n/-- The centered sum over four independent inclusive integer intervals. -/\nnoncomputable def brentFourfoldSum (n : ℤ) : ℤ :=\n  ∑ i ∈ Icc (-n) n, ∑ j ∈ Icc (-n) n, ∑ k ∈ Icc (-n) n, ∑ l ∈ Icc (-n) n,\n    brentFourfoldBinomial (2 * n) (n + i) * brentFourfoldBinomial (2 * n) (n + j) *\n      brentFourfoldBinomial (2 * n) (n + k) * brentFourfoldBinomial (2 * n) (n + l) *\n      brentFourfoldWeight i j k l\n\n/-- Conjecture 4.1 of arXiv:1411.1477v1. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℤ, 1 ≤ n →\n    brentFourfoldSum n =\n      96 * n ^ 5 * (n - 1) ^ 3 * brentFourfoldBinomial (2 * n - 4) (n - 1) *\n        brentFourfoldBinomial (2 * n) n ^ 3\n",
+    "state": "preparing",
+    "target_digest": "cf99c8d29de8f207c95d0d26175abb0fa8909adfd135d30247c9399d785d5204"
+  },
+  "target_id": "proposition"
+}
