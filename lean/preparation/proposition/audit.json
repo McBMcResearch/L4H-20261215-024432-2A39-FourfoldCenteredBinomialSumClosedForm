@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "最小纳入值为 1。n=0 与负整数使蕴含前提不成立。n=30 和 n=31 都在题域内。",
+      "clause": "positive-integer",
+      "conclusion": "任给一个正整数，必须证明对应四重和等式。n=1、2 由零值核对，所有 n≥3 由命题 5.3 的整数特化和右式化简覆盖。",
+      "definitions": "原文 Notation 的 N+ 表示正整数。在整数中，正性 0<n 与 1≤n 等价。",
+      "dependencies": "在整数序中用 1≤n 表示正整数。书面结论切换点 n=3 来自四维选择 r−1=3。",
+      "hypotheses": "n 是唯一的外层参数，整数条件给出离散题域，正性是唯一的外层假设。",
+      "nonvacuity": "n=1 满足前提且给出一个实际四重和。n=3 满足前提并有正贡献。",
+      "quantifiers": "Target 对所有整数 n 全称量化，蕴含前提 1 ≤ n 将所需等式精确限制到正整数。",
+      "scope_and_credit": "逐字证据在冻结 README 第 5 行、Target 第 24 行。量词取自原作四位作者的猜想题头。https://arxiv.org/pdf/1411.1477v1#page=3 https://arxiv.org/pdf/1411.1477v1#page=9 https://arxiv.org/pdf/1601.06536v1#page=27",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "x=−n 和 x=n 分别给出下标 0 和 2n。两端系数均为 1，因此闭端点保留实际可能有贡献的项。",
+      "clause": "independent-indices",
+      "conclusion": "原文在 i、j、k、ℓ 上无显式界限的和有有限支撑。删去支撑外的零项得到四个独立的闭区间和。",
+      "definitions": "x ∈ Icc (−n) n 当且仅当 −n≤x≤n。对任一整数 x，−n≤x≤n 等价于 0≤n+x≤2n。",
+      "dependencies": "依赖 Finset.Icc 的整数成员条件和有限和展开。独立下标的排布由四层求和表达式直接给出。",
+      "hypotheses": "逐个下标应用零延拓。任一 x 超出范围时，C(2n,n+x) 等于零，且整个乘积等于零。",
+      "nonvacuity": "n=3 时 (−3,0,1,2) 属于求和域，并具有四个不同平方和正的二项式系数。",
+      "quantifiers": "固定 n 后，i、j、k、l 各遍历自己的 Icc (−n) n。内层集合不依赖外层下标，四层有限和枚举 (2n+1)⁴ 个有序元组。",
+      "scope_and_credit": "逐字证据在冻结 README 第 22 行、Target 第 17 行，README 第 9 行也显示全区间。原作的零延拓与证明论文式 (1.8) 的显式区间相符。https://arxiv.org/pdf/1411.1477v1#page=3 https://arxiv.org/pdf/1411.1477v1#page=9 https://arxiv.org/pdf/1601.06536v1#page=3",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "右式 n=1 时为 C(−2,0)=0，n=2 时为 C(0,1)=0，n=3 时为 C(2,2)=1。另有 C(0,0)=1，说明整数判定正确处理零上标。",
+      "clause": "binomial-zero-convention",
+      "conclusion": "分支在通常二项式系数定义域上给出其整数值，并在其余整数参数上实现原文取零约定。top 为负时可进入通常分支的 lower 集合为空。",
+      "definitions": "进入 Nat.choose 分支的充要条件为 0≤lower≤top，此时 top 与 lower 都非负，toNat 保持其值。否则返回整数零。",
+      "dependencies": "整数序、Int.toNat 在非负整数上的保值、Nat.choose 和自然数到整数的标准嵌入。",
+      "hypotheses": "条件在整数上判断。其失败恰等价于 lower<0 或 lower>top，覆盖原作规定的两类越界。",
+      "nonvacuity": "同一题域中的 n=1 与 n=3 使右式的移位二项式分别进入零分支和通常分支。",
+      "quantifiers": "辅助定义对任意整数 top 和 lower 有值，适用于左端的所有二项式系数及右端的两个系数。",
+      "scope_and_credit": "逐字证据在冻结 README 第 22 行、Target 第 8 行。零延拓由原作第 3 页 Notation 明定。https://arxiv.org/pdf/1411.1477v1#page=3",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "下标 0 给出中心系数 C(2n,n)，下标 ±n 给出 1。区间紧邻外侧的下标使对应系数为零。",
+      "clause": "centered-factors",
+      "conclusion": "乘积等于原文的四个中心二项式系数。通常二项式的对称性给出 C(2n,n+x)=C(2n,n−x)，用于书面证明的各下标符号变换。",
+      "definitions": "依序用 n+i、n+j、n+k、n+ℓ 为下标，各应用一次零延拓后的二项式函数。Lean 第 20 行把四个系数的乘积乘以同一元组的绝对值权重。",
+      "dependencies": "依赖带零延拓的系数定义、整数平移和整数乘法。证明中的符号对称使用相补下标的二项式恒等式。",
+      "hypotheses": "四个下标有效时，0≤n+x≤2n 逐项成立，因此四次函数调用都进入通常系数分支。",
+      "nonvacuity": "在 n=3、(i,j,k,ℓ)=(0,1,2,3) 时，四个系数为 20、15、6、1，乘积为 1800。",
+      "quantifiers": "对给定 n 以及每个有序四元组，四个下标各贡献一个系数，所有系数共用上标 2n。",
+      "scope_and_credit": "逐字证据在冻结 README 第 10 行、Target 第 18–19 行。四个中心二项式因子来自原作猜想 4.1，并逐项出现在证明论文式 (1.8) 取 r=4 的左式中。https://arxiv.org/pdf/1411.1477v1#page=9 https://arxiv.org/pdf/1601.06536v1#page=3",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "坐标 x 与 −x 即使互异，也给出重复平方。n=1、2 时平方值分别在 {0,1} 与 {0,1,4} 中，每个四元组都有重复平方。",
+      "clause": "squared-vandermonde",
+      "conclusion": "乘积的绝对值等于六对差的绝对值乘积，正是论文式 (1.8) 取 r=4 时的权重。坐标换号保留平方，坐标排列至多改变取绝对值前乘积的符号。",
+      "definitions": "差的顺序依次为 ij、ik、iℓ、jk、jℓ、kℓ。把这六个整数差相乘，再取一次整数绝对值。",
+      "dependencies": "使用整数乘法、平方和绝对值的乘法性。论文对严格递减、非负下标的归约同时使用权重与中心系数的符号及排列对称性。",
+      "hypotheses": "四个整数平方可重复。只要任一对平方相等，其差即零，该项权重消失。",
+      "nonvacuity": "n=3 的 (0,1,2,3) 给出平方 0、1、4、9，权重为 1×4×9×3×8×5=4320。",
+      "quantifiers": "每个元组的四个平方产生全部六个无序位置对。对于每一对，按定义取前一位置的平方减后一位置的平方。",
+      "scope_and_credit": "逐字证据在冻结 README 第 11 行、Target 第 12–13 行。原作给出全部六对差，证明论文在式 (1.8) 以成对乘积记号给出一般秩的权重。https://arxiv.org/pdf/1411.1477v1#page=9 https://arxiv.org/pdf/1601.06536v1#page=3 https://arxiv.org/pdf/1601.06536v1#page=27",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=1 与 n=2 时左端每项都有零平方差，右端的 C(−2,0) 与 C(0,1) 分别为零。n=3 是式 (5.6) 整数分支的首个值，移位系数 C(2,2)=1。",
+      "clause": "closed-form-equality",
+      "conclusion": "命题 5.3 的证明把和按符号和排列对称性归约到严格递减的非负下标，给含零下标的项半权以修正符号计数。整数分支用 (3.34) 的 q=1 特化及 (4.8) 改写为正交群特征标的和，再用 (4.7a) 的 q=1 特化求值，得到式 (5.6)。在 r=4 的式 (1.8) 中，四个 Γ(k+1/2)/Γ(3/2) 的 k 依次为 n−1、n、n−1、n−2。用 Γ(k+1/2)/Γ(3/2)=2(2k)!/(4^k k!)，2 的幂抵消前因子 2^(8n−12)，而 Γ(3)∏_{j=1}³Γ(j+1)=24。余下为 24(2n)!⁴(2n−4)!(2n−2)!/[(2n−1)!(2n−3)!(n!)²((n−1)!)³((n−2)!)²(n−3)!]。除以 C(2n−4,n−1) C(2n,n)³ 后为 24(2n)(2n−2)[(n!)²/((n−1)!(n−2)!)]²=96n⁵(n−1)³，得到冻结右式。",
+      "definitions": "右端常数为 96。因子 n 与 n−1 的指数分别是 5 与 3。C(2n−4,n−1) 出现一次，C(2n,n) 的指数是 3。",
+      "dependencies": "书面论证依赖命题 1.1、命题 5.3 及其中使用的正交群特征标恒等式，并用伽马函数的半整数阶乘公式和普通二项式的阶乘公式化简。整数到实数的标准嵌入单射，文献乘积等式化为整数表达式后给出所述整数等式。https://arxiv.org/pdf/1601.06536v1#page=3 https://arxiv.org/pdf/1601.06536v1#page=4 https://arxiv.org/pdf/1601.06536v1#page=27 https://arxiv.org/pdf/1601.06536v1#page=28",
+      "hypotheses": "在命题 5.3 取 r=4、γ=1/2、δ=0，整数 n≥3 时 ⌊n⌋=n，符合该命题 n≥r−1 的条件。此时 0≤n−1≤2n−4，所有相关阶乘的参数均为非负整数。",
+      "nonvacuity": "n=3 的非零项只能使用绝对下标 0、1、2、3。共有 4!×2³=192 项，每项值为 1800×4320，左端为 1492992000。代入右端 96×3⁵×2³×1×20³ 得同值。",
+      "quantifiers": "对每个满足 1≤n 的整数 n，断言整个左端有限和等于同一个 n 上的右端整数乘积。",
+      "scope_and_credit": "逐字证据在冻结 README 第 12 行、Target 第 25–27 行。四位原作者提出此等式，Brent、Krattenthaler 和 Warnaar 的书面证明覆盖整个正整数范围。https://arxiv.org/pdf/1411.1477v1#page=9 https://arxiv.org/pdf/1601.06536v1#page=4 https://arxiv.org/pdf/1601.06536v1#page=27",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b13c161615f1792e8f0ecc7b6dac61f7bf8545171815ae8293d1a6cf4b066ef1",
+  "repository": "lean4human/L4H-20261215-024432-2A39-FourfoldCenteredBinomialSumClosedForm",
+  "reviewer_operation": "site-review-5krG0Os548kGnRqpHoTZeaC_9LqZHjjPVkm4SQLjiys",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "永久题号 L4H-20261215-024432-2A39-FourfoldCenteredBinomialSumClosedForm 对应管理对象 6b20a9902b3d673d08892a39。两份管理快照均为 HTTP 200。review-envelope.json 的正文与 review-context.json 相等，冻结审查状态为 awaiting_review，修订为 1，源提交为 5993fabf6b488979a88c7890df67dbcf0651ea33。登记的英文标题、题面、出处及定义逐字见 README 第 1、5–14、18、22 行。修订实施件 publication-request.json 的正文、归功、引用和中译字段与登记对应字段相等，登记另含双语学科标签。中英公式块逐字相等。冻结 Target、修订实施件 Target、修订发布请求和登记中解码的 leanStatement 逐字节相等，含末尾换行。重算 Target 的 SHA-256 为 cf99c8d29de8f207c95d0d26175abb0fa8909adfd135d30247c9399d785d5204，与冻结坐标相等。https://github.com/lean4human/L4H-20261215-024432-2A39-FourfoldCenteredBinomialSumClosedForm/blob/5993fabf6b488979a88c7890df67dbcf0651ea33/README.md https://github.com/lean4human/L4H-20261215-024432-2A39-FourfoldCenteredBinomialSumClosedForm/blob/5993fabf6b488979a88c7890df67dbcf0651ea33/lean/targets/proposition/Target.lean\n\n原作首页署名 Richard P. Brent、Hideyuki Ohtsuka、Judy-anne H. Osborn 和 Helmut Prodinger。第 3 页 Notation 给出正整数集合及二项式零延拓，第 9 页猜想 4.1 的题头为 “For all n ∈ N+”。其引言中的 1 ≤ n ≤ 30 是已报告的数值验证范围。用第 3 页的约定恢复四个独立求和界限后，冻结题面涵盖原文全部量词、权重及右式。JIS 19（2016）Article 16.3.7 的固定 TeX 第 214–220 行报告 Brent、Krattenthaler 和 Warnaar 已证四重和并推广到任意正整数维数。其 [Conjecture 2] 引文指向 rpb260，链接落在同一首版，其原文题号是猜想 4.1。刊本第 4 节定理 10 及前文在第 616–635 行给出三重和并引用 d=3。刊本书目 rpb263 使用 Mehta-type 的题名。固定证明论文首页题名为 Discrete analogues of Macdonald–Mehta integrals，署名 Richard P. Brent、Christian Krattenthaler 和 S. Ole Warnaar。第 3 页命题 1.1 式 (1.8) 给出求值，第 4 页明确说明 r=4 证明猜想 4.1 且 n<r−1 时两边为零。第 27 页命题 5.3 式 (5.6) 与第 27–28 页证明覆盖整数 n≥3。逐条审计给出四维右式的化简和 n=1、2 的核对。登记以 original-conjecture 标记原问、以 written-proof 标记实际证明，并在双语引文使用修订后的固定版本题名和页码。Target 是该命题的 Lean 定义，所附实施件未提供其内核核验记录。https://arxiv.org/pdf/1411.1477v1#page=1 https://arxiv.org/pdf/1411.1477v1#page=3 https://arxiv.org/pdf/1411.1477v1#page=9 https://cs.uwaterloo.ca/journals/JIS/VOL19/Brent/brent9.tex https://arxiv.org/pdf/1601.06536v1#page=1 https://arxiv.org/pdf/1601.06536v1#page=3 https://arxiv.org/pdf/1601.06536v1#page=4 https://arxiv.org/pdf/1601.06536v1#page=27 https://arxiv.org/pdf/1601.06536v1#page=28\n\n原作 PDF、JIS 固定 TeX、证明 PDF 的重算 SHA-256 依次为 685c73a751c827e891b9303d60fd2296244592d1d34cc9c5b9587fa0cceae0ed、07103b4d9477c93e60c51fde96c8490383df8de91df41052eba06992c3fa8da8 和 0e231273b5fe4541a77f5c94fb4dc1edd30808d8a863b26d98b4d895f7cc37cb，与先前独立评审的固定值相符。两个 PDF 重新提取的版式文本也与随附文本逐字节相等。\n\n实际接受的格式以指定 remark3Item2 的 request.json 和同目录 response.json、after.json、disclosure.json 核对。审核响应为 HTTP 200，后续状态为 submitted，披露记录的 outcome 为 accepted，且其 id 等于审核响应的 x-request-id。移除传输层披露字段 agentDisclosure 后，按键排序并紧凑序列化的请求 SHA-256 为 777da0229f270153680a198c2ce62446aadd9f9033ddb265293263126be8daf2，与披露记录的 requestDigest 相等。该摘要覆盖的顶层字段、proposal 与 audit 的字段及类型用于本证据。双语 reading 各含三个纯文字字段，proposal.clauses 的逐字证据与 audit.clauses 以同一 id 对应，枚举沿用 supported 和 matches。",
+  "source_digest": "ddb2fca1501bf61cc5cf6e430f1fce011c19323bb7e502ecdbbd5d82ca74c32a",
+  "target_id": "proposition"
+}
